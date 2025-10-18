@@ -1,0 +1,64 @@
+[gd_scene load_steps=7 format=3 uid="uid://c4eyqt2hjill6"]
+
+[ext_resource type="Script" uid="uid://dud0lnyy0daud" path="res://scripts/Level.gd" id="1_p77mq"]
+[ext_resource type="PackedScene" uid="uid://jubcub16p1j5" path="res://scenes/matchbox.tscn" id="2_p77mq"]
+[ext_resource type="PackedScene" uid="uid://bkoyym4gimm5m" path="res://scenes/diya.tscn" id="3_lmtui"]
+[ext_resource type="Texture2D" uid="uid://bhlf0bu0y1oqj" path="res://assets/sprites/levels/1000095788.png" id="4_2k3dv"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_2mvmj"]
+size = Vector2(20, 732)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_i4wsa"]
+size = Vector2(1378, 24)
+
+[node name="Level" type="Node2D" node_paths=PackedStringArray("ignitable")]
+script = ExtResource("1_p77mq")
+next = "res://scenes/level3.tscn"
+ignitable = NodePath("Ignitable")
+metadata/_custom_type_script = "uid://dud0lnyy0daud"
+
+[node name="ColorRect" type="ColorRect" parent="."]
+visible = false
+offset_left = -81.0
+offset_top = -131.0
+offset_right = 1358.0
+offset_bottom = 853.0
+color = Color(0.228267, 0.145387, 0.0647154, 1)
+
+[node name="walls" type="StaticBody2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="walls"]
+position = Vector2(0, 356)
+shape = SubResource("RectangleShape2D_2mvmj")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="walls"]
+position = Vector2(1285, 356)
+shape = SubResource("RectangleShape2D_2mvmj")
+
+[node name="CollisionShape2D3" type="CollisionShape2D" parent="walls"]
+position = Vector2(643, 710)
+shape = SubResource("RectangleShape2D_i4wsa")
+
+[node name="CollisionShape2D4" type="CollisionShape2D" parent="walls"]
+position = Vector2(643, -6)
+shape = SubResource("RectangleShape2D_i4wsa")
+
+[node name="ColPolygon2D" type="CollisionPolygon2D" parent="walls"]
+polygon = PackedVector2Array(71, 548, 95, 531, 132, 450, 182, 358, 220, 317, 274, 285, 321, 273, 368, 273, 400, 298, 413, 348, 422, 412, 425, 466, 435, 531, 460, 544, 494, 544, 514, 519, 533, 440, 558, 361, 599, 311, 685, 288, 741, 304, 769, 330, 790, 392, 815, 421, 869, 427, 899, 423, 943, 428, 989, 447, 1037, 484, 1237, 509, 1216, 688, 1027, 696, 986, 594, 921, 518, 860, 458, 816, 440, 784, 420, 752, 377, 715, 345, 672, 338, 634, 352, 606, 387, 576, 456, 543, 518, 514, 562, 480, 592, 458, 601, 429, 604, 401, 592, 384, 569, 378, 364, 361, 300, 325, 293, 288, 309, 243, 365, 206, 424, 158, 524, 262, 557, 259, 691, 20, 702, 30, 568, 46, 550, 65, 442, -148, 461, -181, 862, 1385, 868, 1398, 93, 135, 114, 66, 443, 44, 550)
+
+[node name="pol" type="Polygon2D" parent="walls"]
+visible = false
+color = Color(0.295875, 0.18553, 0.040666, 1)
+polygon = PackedVector2Array(69, 550, 72, 550, 75, 549, 95, 531, 132, 450, 182, 358, 220, 317, 274, 285, 321, 273, 368, 273, 400, 298, 413, 348, 422, 412, 425, 466, 435, 531, 446, 540, 460, 544, 472, 546, 494, 544, 507, 533, 514, 519, 533, 440, 558, 361, 599, 311, 685, 288, 741, 304, 769, 330, 790, 392, 801, 409, 815, 421, 835, 425, 852, 427, 869, 427, 899, 423, 943, 428, 989, 447, 1037, 484, 1064, 490, 1188, 511, 1214, 527, 1225, 557, 1212, 661, 1177, 683, 1060, 687, 1024, 665, 986, 594, 921, 518, 860, 458, 816, 440, 799.1, 429.438, 784, 420, 752, 377, 715, 345, 672, 338, 634, 352, 606, 387, 576, 456, 543, 518, 514, 562, 480, 592, 458, 601, 429, 604, 401, 592, 384, 569, 378, 364, 369, 314, 363, 301, 355, 297, 335, 293, 325, 293, 309, 298, 288, 309, 243, 365, 206, 424, 158, 524, 160, 531, 166, 536, 260, 557, 271, 643, 263, 686, 156, 698, 10, 698, 4, 688, 5, 670, 12, 603, 25, 579, 43, 552, 44, 551, -74, 99, -148, 461, -181, 862, 1385, 868, 1385, -157, -54, -36, -49, 227, 44, 551, 45, 550, 46, 550)
+
+[node name="matchbox" parent="." instance=ExtResource("2_p77mq")]
+position = Vector2(67, 600)
+metadata/_edit_group_ = true
+
+[node name="Ignitable" parent="." instance=ExtResource("3_lmtui")]
+position = Vector2(1122, 634)
+
+[node name="1000095788" type="Sprite2D" parent="."]
+z_index = -1
+position = Vector2(639, 352)
+texture = ExtResource("4_2k3dv")

@@ -1,0 +1,158 @@
+[gd_scene load_steps=12 format=3 uid="uid://btsof1l2bgi2p"]
+
+[ext_resource type="Script" uid="uid://b7rgdp2c7a5a4" path="res://scripts/level1.gd" id="1_w8frs"]
+[ext_resource type="Texture2D" uid="uid://cvw85qgugvauv" path="res://assets/sprites/arrow.png" id="2_mx8sn"]
+[ext_resource type="PackedScene" uid="uid://jubcub16p1j5" path="res://scenes/matchbox.tscn" id="2_o26p8"]
+[ext_resource type="PackedScene" uid="uid://bkoyym4gimm5m" path="res://scenes/diya.tscn" id="2_qf0xb"]
+[ext_resource type="Texture2D" uid="uid://cs0t8o32x4bul" path="res://assets/sprites/levels/1000095787.png" id="5_ppgk2"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_347ds"]
+size = Vector2(20, 732)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_qf0xb"]
+size = Vector2(121, 30)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_7nhyk"]
+size = Vector2(1378, 24)
+
+[sub_resource type="LabelSettings" id="LabelSettings_w8frs"]
+font_size = 31
+
+[sub_resource type="LabelSettings" id="LabelSettings_mx8sn"]
+font_size = 31
+
+[sub_resource type="LabelSettings" id="LabelSettings_ppgk2"]
+font_size = 41
+
+[node name="level" type="Node2D" node_paths=PackedStringArray("ignitable")]
+script = ExtResource("1_w8frs")
+next = "res://scenes/level2.tscn"
+ignitable = NodePath("Ignitable")
+metadata/_custom_type_script = "uid://dud0lnyy0daud"
+
+[node name="ColorRect5" type="ColorRect" parent="."]
+visible = false
+z_index = -1
+offset_left = -138.0
+offset_top = -62.0
+offset_right = 1457.0
+offset_bottom = 872.0
+color = Color(0.208149, 0.173149, 0.0759088, 1)
+
+[node name="walls" type="StaticBody2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="walls"]
+position = Vector2(0, 356)
+shape = SubResource("RectangleShape2D_347ds")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="walls"]
+position = Vector2(1285, 356)
+shape = SubResource("RectangleShape2D_347ds")
+
+[node name="CollisionShape2D5" type="CollisionShape2D" parent="walls"]
+position = Vector2(1213.5, 146)
+shape = SubResource("RectangleShape2D_qf0xb")
+
+[node name="CollisionShape2D3" type="CollisionShape2D" parent="walls"]
+position = Vector2(643, 710)
+shape = SubResource("RectangleShape2D_7nhyk")
+
+[node name="CollisionShape2D4" type="CollisionShape2D" parent="walls"]
+position = Vector2(643, -6)
+shape = SubResource("RectangleShape2D_7nhyk")
+
+[node name="Labels" type="Node2D" parent="."]
+
+[node name="1" type="Label" parent="Labels"]
+offset_left = 409.0
+offset_top = 617.0
+offset_right = 903.0
+offset_bottom = 743.0
+text = "Hold right click on the match box"
+label_settings = SubResource("LabelSettings_w8frs")
+
+[node name="Arrow" type="Sprite2D" parent="Labels/1"]
+position = Vector2(-71, 33)
+rotation = 1.51588
+scale = Vector2(0.397947, 0.397947)
+texture = ExtResource("2_mx8sn")
+
+[node name="2" type="Label" parent="Labels"]
+offset_left = 266.0
+offset_top = 352.0
+offset_right = 1062.0
+offset_bottom = 478.0
+text = "While holding right click, scroll up and down to rotate"
+label_settings = SubResource("LabelSettings_mx8sn")
+
+[node name="3" type="Label" parent="Labels"]
+offset_left = 37.0
+offset_top = 22.0
+offset_right = 587.0
+offset_bottom = 148.0
+text = "DON'T move it too fast, 
+or the match will extinguish"
+label_settings = SubResource("LabelSettings_ppgk2")
+
+[node name="Ignitable" parent="." instance=ExtResource("2_qf0xb")]
+position = Vector2(1198, 74)
+
+[node name="matchbox" parent="." instance=ExtResource("2_o26p8")]
+z_index = 1
+position = Vector2(68, 606)
+metadata/_edit_group_ = true
+
+[node name="polys" type="Node" parent="."]
+
+[node name="ColorRect" type="ColorRect" parent="polys"]
+visible = false
+offset_left = -86.0
+offset_top = -28.0
+offset_right = 13.0
+offset_bottom = 765.0
+color = Color(0.47451, 0.407843, 0.215686, 1)
+
+[node name="ColorRect2" type="ColorRect" parent="polys"]
+visible = false
+offset_left = 1275.0
+offset_top = -28.0
+offset_right = 1377.0
+offset_bottom = 765.0
+color = Color(0.47451, 0.407843, 0.215686, 1)
+
+[node name="ColorRect6" type="ColorRect" parent="polys"]
+visible = false
+offset_left = 1153.0
+offset_top = 131.0
+offset_right = 1276.0
+offset_bottom = 161.0
+color = Color(0.47451, 0.407843, 0.215686, 1)
+
+[node name="ColorRect3" type="ColorRect" parent="polys"]
+visible = false
+offset_left = -44.0
+offset_top = 697.0
+offset_right = 1338.0
+offset_bottom = 765.0
+color = Color(0.47451, 0.407843, 0.215686, 1)
+
+[node name="ColorRect4" type="ColorRect" parent="polys"]
+visible = false
+offset_left = -44.0
+offset_top = -62.0
+offset_right = 1338.0
+offset_bottom = 6.0
+color = Color(0.474538, 0.405888, 0.215973, 1)
+
+[node name="matchDetector" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionPolygon2D" parent="matchDetector"]
+position = Vector2(488, 368)
+polygon = PackedVector2Array(-468, 62, -103, 68, 3, 199, 7, 322, 782, 326, 785, -369, -474, -361)
+
+[node name="1000095787" type="Sprite2D" parent="."]
+z_index = -1
+position = Vector2(645, 357)
+texture = ExtResource("5_ppgk2")
+
+[connection signal="area_entered" from="matchDetector" to="." method="_on_match_detector_area_entered"]

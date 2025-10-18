@@ -1,0 +1,84 @@
+[gd_scene load_steps=11 format=3 uid="uid://bkoyym4gimm5m"]
+
+[ext_resource type="Script" uid="uid://bxkks8ep6avwx" path="res://scripts/ignitable.gd" id="1_ngks7"]
+[ext_resource type="Texture2D" uid="uid://nn3r0o4ib70y" path="res://assets/sprites/diya/back.png" id="2_148gn"]
+[ext_resource type="Texture2D" uid="uid://dex12ohnd6lgs" path="res://assets/sprites/diya/front.png" id="3_bdp2u"]
+[ext_resource type="Texture2D" uid="uid://dxajsnmbrljns" path="res://assets/sprites/diya/wik.png" id="4_xfwmm"]
+[ext_resource type="Texture2D" uid="uid://dlcivb0pa5uxh" path="res://assets/sprites/flame/1000095779.png" id="5_s0qc1"]
+[ext_resource type="Texture2D" uid="uid://cxayjgdwagnc4" path="res://assets/sprites/flame/1000095780.png" id="6_vwwc7"]
+[ext_resource type="Texture2D" uid="uid://6tqanqxdfdx3" path="res://assets/sprites/flame/1000095781.png" id="7_8edtf"]
+[ext_resource type="Texture2D" uid="uid://2oa1s5v1opdu" path="res://assets/sprites/flame/1000095782.png" id="8_urluu"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_ngks7"]
+radius = 19.0
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_rvv5o"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("5_s0qc1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_vwwc7")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_8edtf")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_urluu")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[node name="Ignitable" type="Area2D" node_paths=PackedStringArray("fire")]
+script = ExtResource("1_ngks7")
+fire = NodePath("flame")
+metadata/_custom_type_script = "uid://bxkks8ep6avwx"
+
+[node name="Node" type="Node2D" parent="."]
+position = Vector2(9, 16)
+scale = Vector2(0.535, 0.535)
+metadata/_edit_group_ = true
+
+[node name="Back" type="Sprite2D" parent="Node"]
+position = Vector2(4, -26)
+texture = ExtResource("2_148gn")
+
+[node name="Front" type="Sprite2D" parent="Node"]
+z_index = 2
+position = Vector2(4, -26)
+texture = ExtResource("3_bdp2u")
+
+[node name="Wik" type="Sprite2D" parent="Node"]
+position = Vector2(4, -26)
+texture = ExtResource("4_xfwmm")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(11, 17)
+shape = SubResource("CircleShape2D_ngks7")
+
+[node name="diya" type="Polygon2D" parent="."]
+visible = false
+scale = Vector2(2.88462, 2.88462)
+color = Color(0.400764, 0.281134, 0.193498, 1)
+polygon = PackedVector2Array(0, 0, 2, 5, 5, 10, 7, 11, 11, 11, 15, 9, 19, 5, 23, 0, 22, 8, 19, 17, 15, 21, 8, 25, 1, 26, -3, 26, -13, 24, -16, 21, -19, 18, -20, 15, -22, 8, -22, 5, -22, 0, -16, 8, -12, 11, -8, 11, -5, 10, -2, 5)
+
+[node name="fire" type="Polygon2D" parent="."]
+visible = false
+color = Color(1, 0.709804, 0.419608, 0.458824)
+polygon = PackedVector2Array(0, 5, -7, 4, -10, -1, -10, -5, -8, -11, -4, -15, -2, -17, -1, -21, -2, -24, 0, -23, -2, -29, 4, -24, 4, -26, 7, -15, 6, -5, 8, -7, 7, -1, 5, 4)
+
+[node name="StaticBody2D" type="StaticBody2D" parent="."]
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="StaticBody2D"]
+polygon = PackedVector2Array(-71, 15, -47, 49, -24, 61, -10, 62, 11, 62, 28, 58, 52, 42, 75, 12, 56, 48, 34, 68, 6, 74, -17, 72, -47, 57, -62, 38)
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="."]
+
+[node name="flame" type="AnimatedSprite2D" parent="."]
+position = Vector2(9, 2)
+scale = Vector2(0.55, 0.55)
+sprite_frames = SubResource("SpriteFrames_rvv5o")
+frame_progress = 0.460903
